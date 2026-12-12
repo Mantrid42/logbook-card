@@ -21,6 +21,7 @@ import { checkBaseConfig } from './config-validator';
 import { addCustomCard } from './ha/custom-card';
 import { localize } from './localize/localize';
 import { calculateStartDate, dayToHours } from './date-helpers';
+import { getVisibleEntries } from './entries';
 
 addCustomCard(
   'multiple-logbook-card',
@@ -125,17 +126,7 @@ export class MultipleLogbookCard extends LogbookBaseCard {
         }
 
         Promise.all([...historyPromises, ...customLogsPromises]).then(history => {
-          let allHistory = history.flat().sort((a, b) => a.start.valueOf() - b.start.valueOf());
-
-          if (this.config?.desc) {
-            allHistory = allHistory.reverse();
-          }
-          if (this.config && this.config.max_items && this.config.max_items > 0) {
-            allHistory = allHistory.splice(0, this.config?.max_items);
-          }
-
-          this.history = allHistory;
-
+          this.history = getVisibleEntries(history.flat(), this.config);
           this.lastHistoryChanged = new Date();
         });
       }

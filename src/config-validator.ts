@@ -5,6 +5,12 @@ export const checkBaseConfig = (config: LogbookCardConfigBase): void => {
   if (!config) {
     throw new Error(localize('common.invalid_configuration'));
   }
+  if (
+    config.exclude_text !== undefined &&
+    (!Array.isArray(config.exclude_text) || config.exclude_text.some(text => typeof text !== 'string'))
+  ) {
+    throw new Error(localize('common.invalid_exclude_text'));
+  }
   if (config.max_items !== undefined && !Number.isInteger(config.max_items)) {
     throw new Error(localize('common.invalid_max_items'));
   }

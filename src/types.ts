@@ -16,6 +16,7 @@ export interface LogbookCardConfigBase extends LovelaceCardConfig {
   collapse?: number;
   date_format?: string | 'relative';
   desc?: boolean;
+  exclude_text?: string[];
   duration?: DurationConfig;
   group_by_day?: boolean;
   max_items?: number;

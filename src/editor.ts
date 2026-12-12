@@ -6,6 +6,13 @@ const showFields = ['state', 'duration', 'start_date', 'end_date', 'icon', 'sepa
 const schema = [
   { name: 'entity', required: true, selector: { entity: {} } },
   {
+    name: 'filters',
+    type: 'expandable',
+    flatten: true,
+    icon: 'mdi:filter-outline',
+    schema: [{ name: 'exclude_text', selector: { text: { multiple: true } } }],
+  },
+  {
     name: 'appearance',
     labelKey: 'appearance_option_name',
     type: 'expandable',
@@ -51,7 +58,7 @@ function computeLabel(field: { name: string; labelKey?: string }): string {
 }
 
 function computeHelper(field: { name: string }): string | undefined {
-  if (field.name === 'max_items' || field.name === 'collapse') {
+  if (field.name === 'max_items' || field.name === 'collapse' || field.name === 'exclude_text') {
     return localize(`editor.${field.name}_help`);
   }
   return undefined;

@@ -58,11 +58,20 @@ Configure Lovelace to load the card:
 
 ```yaml
 resources:
-  - url: /local/logbook-card.js?v=2.5.7
+  - url: /local/logbook-card.js?v=2.6.0
     type: module
 ```
 
 ## Using the card
+
+To hide entries such as **Playback stopped**, open **Filters → Exclude entries containing** in the Logbook card editor and add the phrase. Both card types also accept a list at the top level of the card YAML.
+
+```yaml
+exclude_text:
+  - Playback stopped
+```
+
+The card hides a history row when its displayed state label contains any listed phrase. For custom logs, it searches the name and message. Matching ignores capitalization and treats punctuation literally. The card applies the filter before counting `max_items` or grouping entries by day.
 
 ### Options
 
@@ -79,6 +88,7 @@ resources:
 | desc              | bool                                                      | optional     | v0.1    |            | True                     | is logbook ordered descending                                                                                                                |
 | no_event          | string                                                    | optional     | v0.1    |            | No event on the period   | message displayed if no event to display                                                                                                     |
 | max_items         | integer                                                   | optional     | v0.2    |            | -1                       | Number of items to display. Ignored if < 0                                                                                                   |
+| exclude_text      | string[]                                                  | optional     | v2.6.0  |            | []                       | Hide entries containing any listed phrase in the state label or custom log text. Matching is case-insensitive.                               |
 | state_map         | [state map object](#state-map-object)                     | optional     | v0.2    |            | []                       | List of entity states to convert                                                                                                             |
 | custom_log_map    | [custom log map object](#custom-log-map-object)           | optional     | v2.1    |            | []                       | List of custom log to convert                                                                                                                |
 | show              | list                                                      | optional     | v0.2    |            |                          | List of UI elements to display/hide, for available items see available [show options](#available-show-options).                              |
@@ -111,6 +121,7 @@ the `custom:multiple-logbook-card` card has been introduce in v2.0.0.
 | desc              | bool                                              | optional     | v2.0.0 |            | True                           | is logbook ordered descending                                                                                                                |
 | no_event          | string                                            | optional     | v2.0.0 |            | No event on the period         | message displayed if no event to display                                                                                                     |
 | max_items         | integer                                           | optional     | v2.0.0 |            | -1                             | Number of items to display. Ignored if < 0                                                                                                   |
+| exclude_text      | string[]                                          | optional     | v2.6.0 |            | []                             | Hide matching entries across all entities. The same text matching rules apply as for the single-entity card.                                 |
 | show              | list                                              | optional     | v2.0.0 |            |                                | List of UI elements to display/hide, for available items see available [show options](#available-show-options).                              |
 | duration_labels   | [duration_labels object](#until-v141)             | optional     | v2.0.0 |            |                                | labels for duration.                                                                                                                         |
 | date_format       | string or `relative`                              | optional     | v2.0.0 |            | default date time format       | see [fecha formatting token](https://github.com/taylorhakes/fecha#formatting-tokens). Use `relative` to have relative time like `2 days ago` |

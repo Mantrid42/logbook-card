@@ -1,5 +1,6 @@
 {
   "common": {
+    "invalid_exclude_text": "exclude_text must be a list of text phrases",
     "version": "Version",
     "default_no_event": "no event on the period",
     "invalid_configuration": "Invalid configuration",
@@ -24,6 +25,9 @@
     "missing_entities" : "Please define at least one entity in entities"
   },
   "editor": {
+    "filters_label": "Filters",
+    "exclude_text_label": "Exclude entries containing",
+    "exclude_text_help": "Add a phrase such as “Playback stopped”. Matching ignores capitalization.",
     "required_option_name": "Required",
     "required_option_description": "Required options for this card",
     "show_option_name": "Show",

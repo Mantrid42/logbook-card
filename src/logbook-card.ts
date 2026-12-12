@@ -5,6 +5,7 @@ import { customElement, state } from 'lit/decorators.js';
 import { hasAction } from 'custom-card-helpers';
 
 import { logbookConfigForm } from './editor';
+import { getVisibleEntries } from './entries';
 import './logbook-date';
 import './logbook-duration';
 import { LogbookCardConfig, ExtendedHomeAssistant, HistoryOrCustomLogEvent } from './types';
@@ -115,17 +116,7 @@ export class LogbookCard extends LogbookBaseCard {
         const customLogsPromise = getCustomLogsPromise(this.hass, customLogConfig, startDate);
 
         Promise.all([historyPromise, customLogsPromise]).then(([history, customLogs]) => {
-          let historyAndCustomLogs = [...history, ...customLogs].sort((a, b) => a.start.valueOf() - b.start.valueOf());
-
-          if (this.config?.desc) {
-            historyAndCustomLogs = historyAndCustomLogs.reverse();
-          }
-
-          if (this.config && this.config.max_items && this.config.max_items > 0) {
-            historyAndCustomLogs = historyAndCustomLogs.splice(0, this.config?.max_items);
-          }
-
-          this.history = historyAndCustomLogs;
+          this.history = getVisibleEntries([...history, ...customLogs], this.config);
           this.lastHistoryChanged = new Date();
         });
       }

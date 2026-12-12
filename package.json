@@ -1,6 +1,6 @@
 {
   "name": "logbook-card",
-  "version": "2.5.6",
+  "version": "2.5.7",
   "description": "Logbook card for Home Assistant UI Lovelace",
   "keywords": [
     "home-assistant",
@@ -15,11 +15,7 @@
   "author": "Julien Roy <royto81+github@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "@material/mwc-formfield": "^0.25.3",
     "@material/mwc-ripple": "^0.25.3",
-    "@material/mwc-select": "^0.25.3",
-    "@material/mwc-switch": "^0.25.3",
-    "@material/mwc-textfield": "^0.25.3",
     "custom-card-helpers": "1.8.0",
     "fecha": "4.2.1",
     "home-assistant-js-websocket": "8.2.0",

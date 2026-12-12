@@ -1,11 +1,10 @@
-import { LogbookCardEditor } from './editor';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { html, TemplateResult, PropertyValues } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
-import { LovelaceCardEditor, hasAction } from 'custom-card-helpers';
+import { hasAction } from 'custom-card-helpers';
 
-import './editor';
+import { logbookConfigForm } from './editor';
 import './logbook-date';
 import './logbook-duration';
 import { LogbookCardConfig, ExtendedHomeAssistant, HistoryOrCustomLogEvent } from './types';
@@ -25,8 +24,8 @@ addCustomCard('logbook-card', 'Logbook Card', 'A custom card to display entity h
 
 @customElement('logbook-card')
 export class LogbookCard extends LogbookBaseCard {
-  public static async getConfigElement(): Promise<LovelaceCardEditor> {
-    return document.createElement('logbook-card-editor') as LogbookCardEditor;
+  public static getConfigForm(): typeof logbookConfigForm {
+    return logbookConfigForm;
   }
 
   public static getStubConfig(_hass: ExtendedHomeAssistant, entities: Array<any>): Record<string, unknown> {

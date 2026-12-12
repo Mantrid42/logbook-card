@@ -49,16 +49,16 @@
 
 ### HACS
 
-This card is available in [HACS](https://hacs.xyz/) (Home Assistant Community Store).
+In HACS, open **Custom repositories**, add `https://github.com/Mantrid42/logbook-card` as a **Dashboard** repository, and download the card. If you are switching from the upstream card, make sure your dashboard loads only one copy of `logbook-card.js`.
 
 ### Manual
 
-Download the logbook-card.js from the latest release and store it in your configuration/www folder.
+Download [logbook-card.js](https://raw.githubusercontent.com/Mantrid42/logbook-card/master/dist/logbook-card.js) from this fork and store it in your `configuration/www` folder.
 Configure Lovelace to load the card:
 
 ```yaml
 resources:
-  - url: /local/logbook-card.js?v=1
+  - url: /local/logbook-card.js?v=2.5.7
     type: module
 ```
 
